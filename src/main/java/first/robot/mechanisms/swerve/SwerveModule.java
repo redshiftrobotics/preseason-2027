@@ -6,7 +6,7 @@ import org.wpilib.math.kinematics.SwerveModulePosition;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
 
 import first.robot.Constants;
-import first.robot.mechs.swerve.SwerveModuleIOInputsAutoLogged;
+import first.robot.mechanisms.swerve.SwerveModuleIOInputsAutoLogged;
 
 public class SwerveModule {
     //IO layer

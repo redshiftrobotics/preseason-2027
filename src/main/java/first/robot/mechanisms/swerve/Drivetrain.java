@@ -21,7 +21,7 @@ import org.wpilib.math.kinematics.SwerveModulePosition;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
 
 import first.robot.Constants;
-import first.robot.mechs.swerve.GyroIOInputsAutoLogged;
+import first.robot.mechanisms.swerve.GyroIOInputsAutoLogged;
 import first.robot.utils.CollectionHelper;
 import first.robot.utils.JoystickInputHelper;
 
