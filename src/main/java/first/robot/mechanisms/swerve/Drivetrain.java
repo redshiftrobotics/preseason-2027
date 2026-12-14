@@ -183,13 +183,13 @@ public class Drivetrain implements Mechanism {
     }
 
     public Command toggleFieldRelativeDriving() {
-        return Command.noRequirements(_ -> {
+        return run(_ -> {
             fieldRelativeEnabled = !fieldRelativeEnabled;
         }).named("Toggle Field Relative Driving");
     }
 
     public Command stopRobot() {
-        return Command.noRequirements(_ -> {
+        return run(_ -> {
             stop();
         }).named("Stop");
     }
