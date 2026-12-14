@@ -20,7 +20,7 @@ public class Constants {
 	public static final RobotType ROBOT_TYPE = (RobotBase.isReal() ? RobotType.IMAGINARY_PHYSICAL_ROBOT_2027 : RobotType.SIM_2027);
 
     /** The period, in seconds, of the main robot loop */
-    public static final double LOOP_PERIOD_SECONDS = Robot.defaultPeriodSecs; // 0.02
+    public static final double LOOP_PERIOD_SECONDS = Robot.DEFAULT_PERIOD; // 0.02 seconds = 20ms
 
     /** The port ID of the driver's controller */
     public static final int DRIVER_CONTROLLER_PORT_ID = 0;

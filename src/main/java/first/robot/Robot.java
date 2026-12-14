@@ -1,15 +1,29 @@
 package first.robot;
 
+import org.littletonrobotics.junction.LoggedOpModeRobot;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.NT4Publisher;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
+import org.wpilib.command3.Scheduler;
+import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.epilogue.Epilogue;
 import org.wpilib.epilogue.Logged;
 
+import first.robot.mechanisms.swerve.Drivetrain;
+import first.robot.mechanisms.swerve.GyroIO;
+import first.robot.mechanisms.swerve.GyroIOPigeon2;
+import first.robot.mechanisms.swerve.SwerveModuleIOSim;
+import first.robot.mechanisms.swerve.SwerveModuleIOTalonFX;
+import first.robot.utils.JoystickInputHelper;
+
 @Logged
-public class Robot extends LoggedRobot {
-	private RobotContainer robotContainer;
+public class Robot extends LoggedOpModeRobot {
+	//Command scheduler
+	private final Scheduler scheduler = Scheduler.getDefault();
+
+    //Subsystems
+    public final Drivetrain drivetrain;
 
 	public Robot() {
 		// Configure AdvantageKit logging
@@ -36,12 +50,27 @@ public class Robot extends LoggedRobot {
 		}
 		Logger.start();
 
-		robotContainer = new RobotContainer();
+		// Create subsystems
+        switch(Constants.ROBOT_TYPE) {
+            case SIM_2027:
+                drivetrain = new Drivetrain(new SwerveModuleIOSim(), new SwerveModuleIOSim(), new SwerveModuleIOSim(), new SwerveModuleIOSim(), new GyroIO() {});
+                break;
+            case IMAGINARY_PHYSICAL_ROBOT_2027:
+                drivetrain = new Drivetrain(new SwerveModuleIOTalonFX(Constants.SWERVE_MODULE_FL_CONFIG), new SwerveModuleIOTalonFX(Constants.SWERVE_MODULE_FR_CONFIG), 
+                    new SwerveModuleIOTalonFX(Constants.SWERVE_MODULE_BL_CONFIG), new SwerveModuleIOTalonFX(Constants.SWERVE_MODULE_BR_CONFIG), new GyroIOPigeon2());
+                break;
+            default:
+                drivetrain = null;
+                break;
+        }
 	}
 
 	@Override
 	public void robotPeriodic() {
-		robotContainer.periodic();
+		// Run scheduler
+		scheduler.run();
+
+		// Update telemetry
 		Epilogue.update(this);
 	}
 }
