@@ -1,5 +1,6 @@
 package first.robot.opmodes;
 
+import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandXboxController;
 import org.wpilib.opmode.PeriodicOpMode;
 import org.wpilib.opmode.Teleop;
@@ -18,7 +19,7 @@ public class TeleOpMode extends PeriodicOpMode {
     private JoystickInputHelper inputHelper;
 
     // Received robot instance
-    Robot robot;
+    private final Robot robot;
 
     public TeleOpMode(Robot robot) {
         // Store robot
@@ -38,5 +39,16 @@ public class TeleOpMode extends PeriodicOpMode {
         // Driver triggers
         driverController.a().onTrue(robot.drivetrain.toggleFieldRelativeDriving());
         driverController.x().onTrue(robot.drivetrain.stopRobot());
+    }
+
+    @Override
+    public void periodic() {
+        // Run drivetrain periodic callback
+        robot.drivetrain.periodic();
+    }
+
+    @Override
+    public void end() {
+        Scheduler.getDefault().schedule(robot.drivetrain.stopRobot());
     }
 }

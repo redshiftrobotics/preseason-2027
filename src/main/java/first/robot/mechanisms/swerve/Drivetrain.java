@@ -174,31 +174,23 @@ public class Drivetrain implements Mechanism {
     }
 
     public Command teleOpDrive(JoystickInputHelper input) {
-        return run(coroutine -> {
-            while (RobotState.isTeleop()) {
-                if (RobotState.isEnabled()) {
-                    Translation2d translation = input.getTranslation();
-                    ChassisVelocities velocities = new ChassisVelocities(translation.getX(), translation.getY(),
-                            input.getOmega());
-                    setTargetRobotVelocities(velocities);
-                }
-                coroutine.yield();
-            }
-            stop();
+        return runRepeatedly(() -> {
+            Translation2d translation = input.getTranslation();
+            ChassisVelocities velocities = new ChassisVelocities(translation.getX(), translation.getY(),
+                    input.getOmega());
+            setTargetRobotVelocities(velocities);
         }).named("Tele-Op Drive");
     }
 
     public Command toggleFieldRelativeDriving() {
-        return run(coroutine -> {
+        return Command.noRequirements(_ -> {
             fieldRelativeEnabled = !fieldRelativeEnabled;
-            coroutine.yield();
         }).named("Toggle Field Relative Driving");
     }
 
     public Command stopRobot() {
-        return run(coroutine -> {
+        return Command.noRequirements(_ -> {
             stop();
-            coroutine.yield();
         }).named("Stop");
     }
 }
