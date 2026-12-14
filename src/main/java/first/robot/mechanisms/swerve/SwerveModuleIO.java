@@ -1,4 +1,4 @@
-package first.robot.mechs.swerve;
+package first.robot.mechanisms.swerve;
 
 import org.littletonrobotics.junction.AutoLog;
 import org.wpilib.math.geometry.Rotation2d;

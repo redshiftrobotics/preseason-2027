@@ -1,4 +1,4 @@
-package first.robot.mechs.swerve;
+package first.robot.mechanisms.swerve;
 
 import org.wpilib.math.filter.Debouncer;
 import org.wpilib.math.geometry.Rotation2d;

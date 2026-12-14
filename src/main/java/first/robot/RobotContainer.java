@@ -4,11 +4,11 @@ import org.wpilib.command3.Command;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandXboxController;
 
-import first.robot.mechs.swerve.Drivetrain;
-import first.robot.mechs.swerve.GyroIO;
-import first.robot.mechs.swerve.GyroIOPigeon2;
-import first.robot.mechs.swerve.SwerveModuleIOSim;
-import first.robot.mechs.swerve.SwerveModuleIOTalonFX;
+import first.robot.mechanisms.swerve.Drivetrain;
+import first.robot.mechanisms.swerve.GyroIO;
+import first.robot.mechanisms.swerve.GyroIOPigeon2;
+import first.robot.mechanisms.swerve.SwerveModuleIOSim;
+import first.robot.mechanisms.swerve.SwerveModuleIOTalonFX;
 import first.robot.utils.JoystickInputHelper;
 
 public class RobotContainer {

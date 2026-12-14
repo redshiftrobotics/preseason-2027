@@ -1,4 +1,4 @@
-package first.robot.mechs.swerve;
+package first.robot.mechanisms.swerve;
 
 import static org.wpilib.units.Units.Amps;
 

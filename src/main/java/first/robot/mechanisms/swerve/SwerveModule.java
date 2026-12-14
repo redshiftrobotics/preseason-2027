@@ -1,4 +1,4 @@
-package first.robot.mechs.swerve;
+package first.robot.mechanisms.swerve;
 
 import org.littletonrobotics.junction.Logger;
 import org.wpilib.math.geometry.Translation2d;
@@ -6,6 +6,7 @@ import org.wpilib.math.kinematics.SwerveModulePosition;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
 
 import first.robot.Constants;
+import first.robot.mechs.swerve.SwerveModuleIOInputsAutoLogged;
 
 public class SwerveModule {
     //IO layer

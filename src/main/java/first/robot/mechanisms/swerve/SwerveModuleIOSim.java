@@ -1,4 +1,4 @@
-package first.robot.mechs.swerve;
+package first.robot.mechanisms.swerve;
 
 import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.controller.SimpleMotorFeedforward;
